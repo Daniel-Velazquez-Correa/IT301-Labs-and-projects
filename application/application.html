@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Application Tracker</title>
+  <link rel="stylesheet" href="application.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Internship Application Tracker</h1>
+    <p>Keep track of where you've applied and who has responded.</p>
+    <div id="user-bar">
+      <span id="user-email"></span>
+    </div>
+  </header>
+
+  <section id="summary">
+    <div class="info">
+      <span class="total" id="total-count">0</span>
+      <span class="summary-label">Total</span>
+    </div>
+    <div class="info">
+      <span class="total" id="interested-count">0</span>
+      <span class="summary-label">Interested</span>
+    </div>
+    <div class="info">
+      <span class="total" id="applied-count">0</span>
+      <span class="summary-label">Applied</span>
+    </div>
+    <div class="info">
+      <span class="total" id="interview-count">0</span>
+      <span class="summary-label">Interview</span>
+    </div>
+    <div class="info">
+      <span class="total" id="offer-count">0</span>
+      <span class="summary-label">Offer</span>
+    </div>
+    <div class="info">
+      <span class="total" id="rejected-count">0</span>
+      <span class="summary-label">Rejected</span>
+    </div>
+  </section>
+
+  <main>
+    <section id="form">
+      <h2>Add Application</h2>
+      <form id="input">
+        <label for="company">Company:</label>
+        <input type="text" id="company">
+
+        <br><br>
+        <label for="role">Role:</label>
+        <input type="text" id="role">
+
+        <br><br>
+        <label for="location">Location:</label>
+        <input type="text" id="location">
+
+        <br><br>
+        <label for="dateApplied">Date Applied:</label>
+        <input type="date" id="dateApplied">
+
+        <br><br>
+        <label for="deadline">Deadline (optional)</label>
+        <input type="date" id="deadline">
+
+        <br><br>
+        <label for="status">Status:</label>
+        <select id="status">
+          <option value="">Select Status</option>
+          <option value="interested">Interested</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+
+        <br><br>
+        <button type="submit" class="submit" id="save-button">Save Application</button>
+      </form>
+      <div id="message" aria-live="polite"></div>
+    </section>
+
+    <section id="list">
+      <h2>My Applications</h2>
+
+      <div id="controls">
+        <label for="search">Search:</label>
+        <input type="text" id="search" placeholder="Company or role">
+
+        <label for="filter-status">Status:</label>
+        <select id="filter-status">
+          <option value="all">All</option>
+          <option value="interested">Interested</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+
+        <button type="button" id="search-button">Search</button>
+      </div>
+      <div id="application-list"></div>
+
+      <h3>Edit or Delete Application</h3>
+      <div id="delete-controls">
+        <label for="delete-company">Company:</label>
+        <input type="text" id="delete-company">
+
+        <label for="delete-role">Role:</label>
+        <input type="text" id="delete-role">
+
+        <button type="button" id="edit-button" class="edit">Edit</button>
+        <button type="button" id="delete-button" class="delete">Delete</button>
+      </div>
+      <div id="delete-message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Internship Application Tracker. All rights reserved.</p>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
